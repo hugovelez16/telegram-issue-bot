@@ -10,7 +10,7 @@ despliegue en `README.md`.
 ## Repo
 
 GitHub personal, cuenta `hugovelez16` (ahí sirven `gh` y GitHub Actions). Repo
-privado `hugovelez16/telegram-issue-bot`, remoto `origin`. Rama principal `main`.
+público `hugovelez16/telegram-issue-bot`, remoto `origin`. Rama principal `main`.
 
 ## Stack
 

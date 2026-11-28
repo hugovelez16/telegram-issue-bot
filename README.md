@@ -68,8 +68,7 @@ Alta del stack (una vez):
    usuario `hugovelez16`.
 2. Komodo > Stacks > New Stack `telegram-issue-bot`. En Source elige UI Defined
    y pega `deploy/compose.prod.yml`, o Git Repo con File Paths
-   `deploy/compose.prod.yml` (repo privado: hace falta la cuenta de GitHub en
-   Providers). En Registry Account elige la cuenta de `ghcr.io`.
+   `deploy/compose.prod.yml`. En Registry Account elige la cuenta de `ghcr.io`.
 3. Config > Environment: pega `.env.example` y rellena los valores. `IMAGE_TAG`
    es `latest` por defecto; para volver atrás, pon un tag fijo (`v0.1.0`).
 4. Webhooks del stack: copia la URL del evento Deploy y define el secreto HMAC
