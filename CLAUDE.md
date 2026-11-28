@@ -9,8 +9,8 @@ despliegue en `README.md`.
 
 ## Repo
 
-GitHub personal, cuenta `hugovelez16` (ahí sirven `gh` y GitHub Actions). El repo
-remoto aún no existe: se crea cuando el usuario lo pida. Rama principal `main`.
+GitHub personal, cuenta `hugovelez16` (ahí sirven `gh` y GitHub Actions). Repo
+privado `hugovelez16/telegram-issue-bot`, remoto `origin`. Rama principal `main`.
 
 ## Stack
 
@@ -35,6 +35,10 @@ remoto aún no existe: se crea cuando el usuario lo pida. Rama principal `main`.
 - `src/issue_bot/transcribe.py`: faster-whisper.
 - `src/issue_bot/whoami.py`: imprime el id de Telegram de quien escribe al bot.
 - `docker/entrypoint.sh`: valida variables, clona el repo destino y arranca.
+- `deploy/compose.prod.yml`: stack de producción en Komodo (imagen de GHCR).
+- `.github/workflows/ci.yml`: ruff, pytest y build de la imagen en los PR a `main`.
+- `.github/workflows/deploy.yml`: push a `main`: CI, imagen en GHCR (`vX.Y.Z` de
+  `pyproject.toml` y `latest`), tag git y webhook a Komodo. Runners `ubuntu-latest`.
 
 ## Comandos
 

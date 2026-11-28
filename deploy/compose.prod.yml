@@ -1,0 +1,34 @@
+# Stack de producción en Komodo. Sin rutas relativas al repo: se puede pegar tal
+# cual en la UI de Komodo (Source: UI Defined) o leer del repo.
+# Las variables se definen en Config > Environment del stack (ver .env.example).
+name: ${COMPOSE_PROJECT_NAME:-telegram-issue-bot}
+
+services:
+  bot:
+    image: ghcr.io/hugovelez16/telegram-issue-bot:${IMAGE_TAG:-latest}
+    pull_policy: always
+    restart: unless-stopped
+    mem_limit: 3g
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?define TELEGRAM_BOT_TOKEN}
+      TELEGRAM_ALLOWED_USER_IDS: ${TELEGRAM_ALLOWED_USER_IDS:?define TELEGRAM_ALLOWED_USER_IDS}
+      REPO_SLUG: ${REPO_SLUG:-hugovelez16/saas-ski-portal}
+      PROJECT_STATUS: ${PROJECT_STATUS:-Backlog}
+      STATUS_SCRIPT: ${STATUS_SCRIPT:-scripts/project-estado.sh}
+      GH_TOKEN: ${GH_TOKEN:?define GH_TOKEN}
+      CLAUDE_CODE_OAUTH_TOKEN: ${CLAUDE_CODE_OAUTH_TOKEN:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      CLAUDE_MODEL: ${CLAUDE_MODEL:-}
+      CLAUDE_TIMEOUT: ${CLAUDE_TIMEOUT:-600}
+      WHISPER_MODEL: ${WHISPER_MODEL:-small}
+      WHISPER_LANGUAGE: ${WHISPER_LANGUAGE:-es}
+    volumes:
+      - bot-data:/data:z
+
+volumes:
+  bot-data:
