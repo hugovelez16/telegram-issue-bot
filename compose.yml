@@ -1,0 +1,11 @@
+services:
+  bot:
+    build: .
+    env_file: .env
+    restart: unless-stopped
+    volumes:
+      - bot-data:/data:z
+    mem_limit: 3g
+
+volumes:
+  bot-data:
