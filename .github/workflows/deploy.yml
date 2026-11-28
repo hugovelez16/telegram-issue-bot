@@ -95,13 +95,13 @@ jobs:
     timeout-minutes: 5
     permissions: {}
     env:
-      KOMODO_WEBHOOK_URL: ${{ secrets.KOMODO_WEBHOOK_URL }}
-      KOMODO_WEBHOOK_SECRET: ${{ secrets.KOMODO_WEBHOOK_SECRET }}
+      KOMODO_WEBHOOK_URL: ${{ secrets.KOMODO_WEBHOOK }}
+      KOMODO_WEBHOOK_SECRET: ${{ secrets.KOMODO_SECRET }}
     steps:
       - name: Webhook a Komodo
         run: |
           if [ -z "${KOMODO_WEBHOOK_URL}" ] || [ -z "${KOMODO_WEBHOOK_SECRET}" ]; then
-            echo "::warning::[WARNING] Faltan KOMODO_WEBHOOK_URL o KOMODO_WEBHOOK_SECRET: se omite el despliegue en Komodo"
+            echo "::warning::[WARNING] Faltan los secretos KOMODO_WEBHOOK o KOMODO_SECRET: se omite el despliegue en Komodo"
             exit 0
           fi
           payload='{"ref":"refs/heads/main"}'

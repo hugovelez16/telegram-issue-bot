@@ -78,8 +78,8 @@ Alta del stack (una vez):
    set` lo pide por la entrada estándar):
 
    ```bash
-   gh secret set KOMODO_WEBHOOK_URL
-   gh secret set KOMODO_WEBHOOK_SECRET
+   gh secret set KOMODO_WEBHOOK   # URL del webhook
+   gh secret set KOMODO_SECRET    # secreto HMAC
    ```
 
 Sin esos secretos el workflow publica la imagen y avisa con un `[WARNING]`, pero no
