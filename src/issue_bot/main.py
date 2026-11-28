@@ -10,6 +10,7 @@ from pathlib import Path
 
 from aiogram import Bot, Dispatcher, F, Router
 from aiogram.enums import ChatAction
+from aiogram.exceptions import TelegramNetworkError
 from aiogram.filters import Command
 from aiogram.types import (
     CallbackQuery,
@@ -51,6 +52,13 @@ def build_router(cfg: Config, store: Store) -> Router:
 
     locks: defaultdict[int, asyncio.Lock] = defaultdict(asyncio.Lock)
 
+    async def notify(message: Message, text: str) -> None:
+        # Aviso de progreso: si Telegram falla, se registra y se sigue con la tarea.
+        try:
+            await message.answer(text)
+        except TelegramNetworkError as exc:
+            log.warning("no se pudo enviar el aviso: %s", exc)
+
     async def handle_idea(message: Message, text: str) -> None:
         chat_id = message.chat.id
         lock = locks[chat_id]
@@ -65,6 +73,7 @@ def build_router(cfg: Config, store: Store) -> Router:
                 except github.GitHubError as exc:
                     log.warning("git pull falló: %s", exc)
 
+            await notify(message, "[INFO] Analizando la idea; puede tardar unos minutos.")
             await message.bot.send_chat_action(chat_id, ChatAction.TYPING)
             try:
                 result = await ask_claude(cfg, text, session_id)
@@ -99,12 +108,11 @@ def build_router(cfg: Config, store: Store) -> Router:
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "audio.ogg"
             await message.bot.download(media, destination=path)
-            await message.bot.send_chat_action(message.chat.id, ChatAction.TYPING)
+            await notify(message, "[INFO] Transcribiendo el audio...")
             text = await transcribe.transcribe(path, cfg.whisper_model, cfg.whisper_language)
         if not text:
             await message.answer("[WARNING] No he entendido el audio. Prueba otra vez o escríbelo.")
             return
-        await message.answer(truncate(f"Transcripción:\n{text}"))
         await handle_idea(message, text)
 
     @router.message(F.text & ~F.text.startswith("/"))
